@@ -1,16 +1,20 @@
 import streamlit as st
-import pandas as pd
-import numpy as np
 
-st.set_page_config(
-    page_title="Netflix Recommendation System",
-    page_icon="🎬"
-)
+st.title("Netflix ML Dependency Test")
 
-st.title("🎬 Netflix Movie Recommendation System")
+try:
+    import pandas as pd
+    st.success("Pandas imported successfully")
 
-st.success("Streamlit application is running successfully!")
+    import numpy as np
+    st.success(f"NumPy imported: {np.__version__}")
 
-st.write("Testing application deployment...")
-st.write("Pandas version:", pd.__version__)
-st.write("NumPy version:", np.__version__)
+    import gdown
+    st.success("Gdown imported successfully")
+
+    from surprise import SVD
+    st.success("Scikit-Surprise imported successfully")
+
+except Exception as e:
+    st.error("Dependency error detected")
+    st.exception(e)
