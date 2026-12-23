@@ -1,20 +1,33 @@
 import streamlit as st
+import os
+import gdown
 
-st.title("Netflix ML Dependency Test")
+st.title("Netflix Model Download Test")
+
+FILE_ID = "1Nki_26Oujwm57Gx2H0Gx9WkfI8noo5uI"
+MODEL_PATH = "final_svd.pkl"
 
 try:
-    import pandas as pd
-    st.success("Pandas imported successfully")
+    if not os.path.exists(MODEL_PATH):
 
-    import numpy as np
-    st.success(f"NumPy imported: {np.__version__}")
+        st.info("Downloading trained model...")
 
-    import gdown
-    st.success("Gdown imported successfully")
+        url = f"https://drive.google.com/uc?id={FILE_ID}"
 
-    from surprise import SVD
-    st.success("Scikit-Surprise imported successfully")
+        result = gdown.download(
+            url,
+            MODEL_PATH,
+            quiet=False
+        )
+
+        if result is None:
+            raise Exception("Google Drive download failed.")
+
+    size = os.path.getsize(MODEL_PATH) / (1024 * 1024)
+
+    st.success("Model downloaded successfully!")
+    st.write(f"Model size: {size:.2f} MB")
 
 except Exception as e:
-    st.error("Dependency error detected")
+    st.error("Model download failed!")
     st.exception(e)
