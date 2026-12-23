@@ -3,48 +3,48 @@ import pickle
 import os
 import gdown
 
-st.title("Netflix SVD Model Loading Test")
+st.title("Netflix Model Diagnostic")
 
 FILE_ID = "1Nki_26Oujwm57Gx2H0Gx9WkfI8noo5uI"
-MODEL_PATH = "final_svd.pkl"
+MODEL_PATH = "/tmp/final_svd.pkl"
 
-@st.cache_resource
-def load_model():
+# Step 1: Download
+if not os.path.exists(MODEL_PATH):
 
-    if not os.path.exists(MODEL_PATH):
+    st.info("STEP 1: Downloading model...")
 
-        st.info("Downloading trained model...")
+    url = f"https://drive.google.com/uc?id={FILE_ID}"
 
-        url = f"https://drive.google.com/uc?id={FILE_ID}"
+    result = gdown.download(
+        url,
+        MODEL_PATH,
+        quiet=False
+    )
 
-        result = gdown.download(
-            url,
-            MODEL_PATH,
-            quiet=False
-        )
+    if result is None:
+        st.error("Download failed!")
+        st.stop()
 
-        if result is None:
-            raise Exception("Model download failed")
+st.success("STEP 1 COMPLETED: Model downloaded!")
 
-    st.info("Loading trained SVD model...")
+# Step 2: Verify file
+size = os.path.getsize(MODEL_PATH) / (1024 * 1024)
 
+st.write(f"Model size: {size:.2f} MB")
+
+# Step 3: Load model
+st.info("STEP 2: Loading SVD model into memory...")
+
+try:
     with open(MODEL_PATH, "rb") as file:
         model = pickle.load(file)
 
-    return model
-
-
-try:
-    model = load_model()
-
-    st.success("SVD model loaded successfully!")
+    st.success("STEP 2 COMPLETED: Model loaded!")
 
     st.write("Users:", model.trainset.n_users)
     st.write("Movies:", model.trainset.n_items)
     st.write("Ratings:", model.trainset.n_ratings)
-    st.write("Global Mean:", model.trainset.global_mean)
 
 except Exception as e:
-
     st.error("Model loading failed!")
     st.exception(e)
