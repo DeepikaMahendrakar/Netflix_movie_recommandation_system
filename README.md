@@ -1,66 +1,47 @@
-# 🎬 Netflix Movie Recommendation System
+
+# Netflix Movie Recommendation System 🎬
 
 ## Project Overview
-Developed a personalized movie recommendation system using Collaborative Filtering and Singular Value Decomposition (SVD).
+An end-to-end movie recommendation system built using Collaborative Filtering and Singular Value Decomposition (SVD).
 
-The system predicts customer ratings for movies and recommends the Top 10 movies based on predicted preferences.
+The application recommends the Top 10 movies based on customer rating history.
 
-## Problem Statement
-Users often struggle to discover movies matching their interests. This project addresses that problem by using historical customer ratings to generate personalized recommendations.
+## Dataset
+- 17.3 million ratings
+- 143,458 unique customers
+- 1,350 unique movies
+- Rating scale: 1 to 5
 
-## Dataset Information
-- Total ratings: 17.3 million
-- Unique customers: 143,458
-- Unique movies: 1,350
-- Rating scale: 1–5
-
-## Technologies Used
+## Technologies
 - Python
 - Pandas
 - NumPy
 - Scikit-Surprise
 - Streamlit
-- Pickle
-- Google Colab
 
-## Machine Learning Approach
-
-**Algorithm:** Singular Value Decomposition (SVD)
-
-SVD is a matrix factorization technique used in collaborative filtering recommendation systems.
-
-The model learns latent features from customer-movie rating interactions and predicts ratings for movies a customer has not rated.
+## Machine Learning Algorithm
+Singular Value Decomposition (SVD)
 
 ## Model Evaluation
-
-Evaluation on a held-out test dataset:
-
 - RMSE: 0.8481
 - MAE: 0.6587
 
-## Application Features
-- Customer ID-based recommendations.
-- Personalized Top 10 movie suggestions.
-- Predicted movie ratings.
-- Excludes movies already rated by the customer.
-- Netflix-inspired Streamlit interface.
+## Features
+- Customer ID-based recommendations
+- Top 10 personalized movie suggestions
+- Predicted ratings
+- Excludes previously rated movies
+- Interactive Streamlit application
 
-## How to Run the Project
+## Run Locally
 
-1. Clone this repository.
-2. Install the required libraries:
+Install dependencies:
 
-   `pip install -r requirements.txt`
+pip install -r requirements.txt
 
-3. Ensure the following files are available:
-   - app.py
-   - final_svd.pkl
-   - movie_titles.csv
+Run application:
 
-4. Run the application:
+streamlit run app.py
 
-   `streamlit run app.py`
-
-## Project Outcome
-
-Successfully developed an end-to-end movie recommendation application that uses collaborative filtering to generate personalized movie suggestions through an interactive web interface.
+## Model Storage
+The trained SVD model is stored in Google Drive and downloaded automatically when the application starts.

@@ -1,0 +1,13 @@
+
+# Large trained model
+final_svd.pkl
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Jupyter files
+.ipynb_checkpoints/
+
+# Environment files
+.env
