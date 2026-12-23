@@ -1,33 +1,24 @@
 import streamlit as st
+import pickle
 import os
-import gdown
 
-st.title("Netflix Model Download Test")
+st.title("Netflix SVD Model Loading Test")
 
-FILE_ID = "1Nki_26Oujwm57Gx2H0Gx9WkfI8noo5uI"
 MODEL_PATH = "/tmp/final_svd.pkl"
 
-@st.cache_resource
-def download_model():
-
-    url = f"https://drive.google.com/uc?id={FILE_ID}"
-
-    result = gdown.download(
-        url,
-        MODEL_PATH,
-        quiet=False
-    )
-
-    if result is None:
-        raise Exception("Download failed")
-
-    return os.path.getsize(MODEL_PATH)
-
 try:
-    size = download_model()
+    st.info("Loading trained SVD model...")
 
-    st.success("Download completed!")
-    st.write(f"Downloaded size: {size / (1024 * 1024):.2f} MB")
+    with open(MODEL_PATH, "rb") as file:
+        model = pickle.load(file)
+
+    st.success("SVD model loaded successfully!")
+
+    st.write("Number of users:", model.trainset.n_users)
+    st.write("Number of movies:", model.trainset.n_items)
+    st.write("Number of ratings:", model.trainset.n_ratings)
+    st.write("Global mean:", model.trainset.global_mean)
 
 except Exception as e:
+    st.error("Model loading failed!")
     st.exception(e)
