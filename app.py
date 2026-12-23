@@ -67,7 +67,17 @@ def load_movies():
     return pd.read_csv("movie_titles.csv")
 
 
-final_svd = load_model()
+#final_svd = load_model()
+try:
+    with st.spinner("Loading recommendation model..."):
+        final_svd = load_model()
+
+    st.success("Recommendation model loaded successfully!")
+
+except Exception as e:
+    st.error("Model loading failed!")
+    st.exception(e)
+    st.stop()
 movies = load_movies()
 
 
